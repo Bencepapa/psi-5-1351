@@ -19,3 +19,4 @@ js/test/out/
 __pycache__/
 manual.txt
 tools/*.log
+tools/vicetest-out/

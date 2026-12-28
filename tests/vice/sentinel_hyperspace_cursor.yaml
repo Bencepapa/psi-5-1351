@@ -1,0 +1,47 @@
+name: Sentinel hyperspace mouse steering (sentinel issue #29)
+# Deliberate difference from the original (Bencepapa/sentinel-1351#29): with the mouse's
+# cursor shown, pulled back = the cursor goes down and the meteors go UP (a joystick is
+# unchanged: js/test/hyperspace-dodge.js in the sentinel repo).
+targets:
+  port:
+    emulator: js
+    js: ../../../sentinel/js
+    program: game
+    mouse: true
+    before:
+      - wait: 600
+      - joy: {press: fire, frames: 10, gap: 100}
+      - joy: {press: fire, frames: 10, gap: 400}
+      - joy: {press: fire, frames: 10, gap: 600}
+      - key: {name: cbm, frames: 10, gap: 300}
+steps:
+  - poke: {addr: M_SELX, bytes: [2]}
+  - poke: {addr: M_SELY, bytes: [2]}
+  - poke: {addr: HFROMY, bytes: [2]}
+  - poke: {addr: HFROMX, bytes: [1]}
+  - poke: {addr: HPEND, bytes: [1]}
+  - poke: {addr: WTCNT, bytes: [100]}
+  - poke: {addr: HYPON, bytes: [4]}
+  - until: {addr: HYPON, eq: 2, max: 1500}
+  - wait: 20
+  - screenshot: jump
+  # mouse pulled back
+  - poke: {addr: HMACT, bytes: [1]}
+  - poke: {addr: HMSHP, bytes: [0x70]}
+  - poke: {addr: HMX, bytes: [80]}
+  - poke: {addr: HMXH, bytes: [0]}
+  - poke: {addr: HMY, bytes: [120]}
+  - save: {name: cursor, addr: CURY}
+  - mouse: {move: [0, -40], frames: 24}
+  - screenshot: pulled_back
+  - assert: {addr: HMY, max: 119}
+  - assert: {addr: CURY, gt_saved: cursor}
+  # mouse pushed forward
+  - mouse: {move: [0, 40], frames: 24, gap: 60}
+  - poke: {addr: HMACT, bytes: [1]}
+  - poke: {addr: HMY, bytes: [120]}
+  - save: {name: cursor, addr: CURY}
+  - mouse: {move: [0, 40], frames: 24}
+  - screenshot: pushed
+  - assert: {addr: HMY, min: 121}
+  - assert: {addr: CURY, lt_saved: cursor}

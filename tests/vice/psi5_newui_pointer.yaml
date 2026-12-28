@@ -1,0 +1,83 @@
+name: New UI menu navigation by 1351 pointer
+targets:
+  port:
+    image: ../../psi5_ef_newui_bridge.crt
+    args: [-controlport2device, "3"]
+    charset: ascii
+    mouse: true
+    js: ../../js
+    symbols: {POINTERCOL: 0x028C, POINTERROW: 0x028D}
+steps:
+  - wait: 300
+  - key: {name: e, frames: 6}
+  - wait: 150
+  - assert: {row: 13, contains: Engineering}
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  - assert: {row: 13, contains: Quit}
+  - screenshot: home
+  - click_text: {row: 13, text: Weap}
+  - wait: 150
+  - assert: {row: 13, contains: Weapons}
+  - assert: {addr: 0x2D, eq: 0x57}
+  - assert: {addr: 0x37, eq: 1}
+  - screenshot: tab_weap
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {row: 13, contains: Quit}
+  - click_text: {row: 13, text: Scan}
+  - wait: 150
+  - assert: {row: 13, contains: Scanning}
+  - assert: {addr: 0x2D, eq: 0x53}
+  - assert: {addr: 0x37, eq: 1}
+  - screenshot: tab_scan
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {row: 13, contains: Quit}
+  - click_text: {row: 13, text: Nav}
+  - wait: 150
+  - assert: {row: 13, contains: Navigation}
+  - assert: {addr: 0x2D, eq: 0x4E}
+  - assert: {addr: 0x37, eq: 1}
+  - screenshot: tab_nav
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {row: 13, contains: Quit}
+  - click_text: {row: 13, text: Eng}
+  - wait: 150
+  - assert: {row: 13, contains: Engineering}
+  - assert: {addr: 0x2D, eq: 0x45}
+  - assert: {addr: 0x37, eq: 1}
+  - screenshot: tab_eng
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {row: 13, contains: Quit}
+  - click_text: {row: 13, text: Rep}
+  - wait: 150
+  - assert: {row: 13, contains: Repair}
+  - assert: {addr: 0x2D, eq: 0x52}
+  - assert: {addr: 0x37, eq: 1}
+  - screenshot: tab_rep
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {row: 13, contains: Quit}
+  - point: [13, 0]
+  - mouse: {button: left, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x2D, eq: 0x41}
+  - screenshot: ack
+  # right button = Back
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  # joystick in port 2 moves nothing away from home
+  - joy: {press: down, frames: 4}
+  - wait: 30
+  - assert: {addr: 0x37, eq: 0}

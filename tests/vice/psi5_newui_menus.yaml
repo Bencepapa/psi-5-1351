@@ -1,0 +1,66 @@
+name: New UI menu navigation (tab bar, 1351 pointer, keyboard)
+targets:
+  original:   # the Classic UI cartridge
+    image: ../../psi5_ef_bridge.crt
+    args: [-controlport2device, "3"]
+    charset: ascii
+    mouse: true
+    js: ../../js
+  port:
+    image: ../../psi5_ef_newui_bridge.crt
+    args: [-controlport2device, "3"]
+    charset: ascii
+    mouse: true
+    js: ../../js
+    symbols: {POINTERCOL: 0x028C, POINTERROW: 0x028D}
+cursor: {sprite: 7}
+intentional:
+  - {kind: screen, rows: [13, 14], reason: New UI tab bar and command row}
+  - {kind: colour, rows: [13, 14], reason: New UI menu colours}
+steps:
+  - wait: 300
+  - mouse: {move: [8, 0]}
+  - mouse: {move: [-8, 0]}
+  - mouse: {button: right, frames: 8}
+  - wait: 120
+  - assert: {addr: 0x37, eq: 0}
+  - key: {name: e, frames: 6}
+  - wait: 150
+  - key: {name: s, frames: 6}
+  - wait: 200
+  - compare: engineering
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  - key: {name: w, frames: 6}
+  - wait: 150
+  - key: {name: s, frames: 6}
+  - wait: 200
+  - compare: weapons
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  - key: {name: s, frames: 6}
+  - wait: 150
+  - key: {name: s, frames: 6}
+  - wait: 200
+  - compare: scanning
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  - key: {name: n, frames: 6}
+  - wait: 150
+  - key: {name: s, frames: 6}
+  - wait: 200
+  - compare: navigation
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}
+  - key: {name: r, frames: 6}
+  - wait: 150
+  - key: {name: s, frames: 6}
+  - wait: 200
+  - compare: repair
+  - mouse: {button: right, frames: 8}
+  - wait: 150
+  - assert: {addr: 0x37, eq: 0}

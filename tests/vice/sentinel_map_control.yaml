@@ -1,0 +1,29 @@
+name: control for the out-of-energy scenario - with energy left, C= does open the map
+targets:
+  original:
+    emulator: js
+    js: ../../../sentinel/js
+    program: c64game
+    dma: false
+    mouse: true
+    symbols: {HUD_ENERGY: 0x543E, HUD_PROTONS: 0x545A, FLAG: 0xF865, MAPON: 0xB8}
+    before:
+      - wait: 300
+      - mouse: {button: left, frames: 10, gap: 140}
+      - mouse: {button: left, frames: 10, gap: 300}
+  port:
+    emulator: js
+    js: ../../../sentinel/js
+    program: game
+    mouse: true
+    symbols: {HUD_ENERGY: 0x483E, HUD_PROTONS: 0x485A, FLAG: 0x2D, MAPON: 0xA973}
+    before:
+      - wait: 600
+      - joy: {press: fire, frames: 10, gap: 100}
+      - joy: {press: fire, frames: 10, gap: 400}
+      - joy: {press: fire, frames: 10, gap: 600}
+      - key: {name: cbm, frames: 10, gap: 300}
+steps:
+  - assert: {addr: MAPON, eq: 0}
+  - key: {name: cbm, frames: 10, gap: 400}
+  - assert: {addr: MAPON, ne: 0}
