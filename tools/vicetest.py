@@ -41,7 +41,7 @@ so no host mouse or keyboard is involved.
 import argparse, json, os, socket, struct, subprocess, sys, time, zlib
 import yaml
 
-VICE_DIRS = [os.environ.get('VICE_DIR', ''), r'C:\dev\c64\GTK3VICE-3.9-win64\GTK3VICE-3.9-win64\bin',
+VICE_DIRS = [os.environ.get('VICE_DIR', ''), r'C:\dev\c64\GTK3VICE-3.9-win64\bin',
              r'C:\dev\c64\vice\win\bin']
 JOY = {'up': 1, 'down': 2, 'left': 4, 'right': 8, 'fire': 16}
 # keyboard matrix: name -> (column written to $DC00, row read from $DC01)

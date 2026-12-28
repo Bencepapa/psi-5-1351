@@ -121,6 +121,7 @@ PRG load address L (2 bytes), then the stream:
 
 **Tools:**
 - `tools/krillpack.py unpack|verify|repack`: decode a file to raw data, verify encode(decode) = same data, and repack patched data (the trailer is kept).
+- **`de` is not loaded on the way to the bridge.** `t` holds its bytes `$EC80-$FFF7` in six pieces and copies them there (`T_PIECES` in `mouse4d/build.py`), so a patch of the crew messages must go into `t` too. The game also stores `$FFF7` (`$09`) at `$FCFE` (`ma:$C78B`), a corrected byte of a crew message; with repacked messages the build replaces the value. The copy protection (`$3C77`) is not a problem on disk: the disk's own boot sets the CIA2 alarm.
 - `tools/d64put.py DISK name NEW.prg [OUT]`: replaces a file's contents in a D64, keeps its directory entry, frees or takes sectors in the BAM.
 - Checked in VICE: `plus4d/test_b.d64` (with `b` and `mx` repacked **unchanged**, `mx` as a new byte stream of the same size) boots through course selection, crew and the bridge to the Engineering screen, and the engine code is byte-identical to the original run.
 

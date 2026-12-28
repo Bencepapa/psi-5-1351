@@ -3,6 +3,7 @@
 | Version | File | Status |
 |---|---|---|
 | **EasyFlash cartridge** (from "PSI-5 +4D 101% ATA", full game with course and crew selection) | `psi5_ef.crt` | current, see below |
+| D64 of the full game (from the same disk) | `PSI5-4D-1351_v5.d64` (`python mouse4d/build.py 5`) | reaches the bridge, pointer and menu row clicks work (v2-v4 crashed there); no clicks in the lists or on the selection screens |
 | Old preset disk (`PSI5.d64`) | `PSI5-1351_v1.d64` | first version, further down |
 
 ## EasyFlash cartridge with mouse (`psi5_ef.crt`)
