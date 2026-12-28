@@ -181,7 +181,8 @@ class Machine:
         exe = next((os.path.join(d, name + '.exe') for d in VICE_DIRS
                     if d and os.path.exists(os.path.join(d, name + '.exe'))), name)
         args = [exe, '-default', '-binarymonitor', '-binarymonitoraddress', 'ip4://127.0.0.1:%d' % port,
-                '-warp', '+sound', '-minimized', '-controlport2device', '1']
+                '-warp', '+sound', '-minimized', '-controlport2device', '1',
+                '+easyflashcrtwrite']       # (VICE would write the cartridge back when it ends)
         args += [str(a) for a in target.get('args', [])]
         args += ['-cartcrt', image] if image.lower().endswith('.crt') else ['-autostart', image]
         self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

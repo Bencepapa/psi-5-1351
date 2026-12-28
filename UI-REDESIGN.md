@@ -411,3 +411,9 @@ Potential space sources:
 - keep large static text/layout data packed on disk and in EasyFlash ROM, with only the active screen in RAM.
 
 Before choosing a letter compression format, inventory the text blocks, references and maximum simultaneous decode buffer. Prefer a simple token dictionary or line-oriented RLE that has a small 6510 decoder and works identically in the D64 and CRT loaders.
+
+## Start of the bridge (fixed 2026-12-28)
+
+- The New UI cartridge crashed after the crew was accepted (since 3c3859f): the hook that installs `NEARLY` was at `$CC59`, which runs before `mx` (with the installer at `$8373`) is loaded. It is now at `mx`'s own start, `$8258` (`JSR $C900`).
+- "Press BUTTON or RETURN to begin" ignored the button when the pointer was on rows 13-14 (its starting place is row 14): these rows are not fire on the bridge. While that text is in row 14, everything is fire.
+- The tests started from bridge snapshots, so they missed both. `tests/vice/psi5_newui_start.yaml` plays from the title to the five departments.

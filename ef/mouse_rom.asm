@@ -829,6 +829,9 @@ MJN1:   LDA $DC00
 ;#if NEWUI
         LDX MENUON
         BNE MJMEN
+        LDX $5234       ; "Press BUTTON or RETURN to begin" in row 14: no tab bar yet, all is fire
+        CPX #$50
+        BEQ MJFIRE
         LDX PROW        ; home: rows 13-14 are the tab bar and the status line, not fire
         CPX #13
         BEQ MJNOFIRE

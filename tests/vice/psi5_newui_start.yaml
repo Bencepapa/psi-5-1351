@@ -1,0 +1,111 @@
+name: New UI, the whole way from the title to the bridge
+# The other New UI scenarios start on the bridge from a snapshot; this one loads the bridge's files.
+# The selection screens' keys go into the front end's own queue ($CF00, count $62).
+targets:
+  port:
+    image: ../../psi5_ef_newui.crt
+    args: [-controlport2device, "3"]
+    charset: ascii
+    mouse: true
+    js: ../../js
+    symbols: {POINTERCOL: 0x028C, POINTERROW: 0x028D}
+steps:
+  - wait: 400
+  - mouse: {button: left, frames: 8}
+  - until: {row: 15, contains: select a course, max: 900}
+  - wait: 60
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x31]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 360
+  # crew member 1: the file, then Welcome
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x57]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  # crew member 2: the file, then Welcome
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x57]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  # crew member 3: the file, then Welcome
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x57]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  # crew member 4: the file, then Welcome
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x57]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  # crew member 5: the file, then Welcome
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x57]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - wait: 280
+  # accept the crew
+  - until: {addr: 0x62, eq: 0, max: 600}
+  - poke: {addr: 0xCF00, bytes: [0x0D]}
+  - poke: {addr: 0x62, bytes: [1]}
+  - until: {row: 14, contains: to begin, max: 3000}
+  - assert: {addr: 0x2F60, bytes: [0xD8, 0xAD, 0x12, 0xD0], bank: ram}
+  - wait: 60
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 600}
+  - click_text: {row: 13, text: Eng}
+  - until: {row: 13, contains: Engineering, max: 300}
+  - wait: 60
+  - screenshot: engineering
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 300}
+  - click_text: {row: 13, text: Weap}
+  - until: {row: 13, contains: Weapons, max: 300}
+  - wait: 60
+  - screenshot: weapons
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 300}
+  - click_text: {row: 13, text: Scan}
+  - until: {row: 13, contains: Scanning, max: 300}
+  - wait: 60
+  - screenshot: scanning
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 300}
+  - click_text: {row: 13, text: Nav}
+  - until: {row: 13, contains: Navigation, max: 300}
+  - wait: 60
+  - screenshot: navigation
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 300}
+  - click_text: {row: 13, text: Rep}
+  - until: {row: 13, contains: Repair, max: 300}
+  - wait: 60
+  - screenshot: repair
+  - point: [13, 39]
+  - mouse: {button: left, frames: 8}
+  - until: {row: 13, contains: Quit, max: 300}
+  - wait: 1500
+  - assert: {row: 13, contains: Quit}

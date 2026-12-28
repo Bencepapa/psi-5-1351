@@ -220,7 +220,9 @@ NENATIVE: LDX $37
              0x86AD: (bytes([0x99, 0x31, 0xDA]), ram_sym['WPMENU'])}
     if NEWUI:
         # The type-4 builder now jumps away at $8370; other types enter $838F.
-        HOOKS[0xCC59] = (bytes([0x4C, 0x81, 0xCE]), 0x8373)
+        # The bridge's start in `mx` ($8258 JSR $C900), once the file is loaded. (Not `c`'s $CC59: that
+        # runs before `mx` is there.)
+        HOOKS[0x8258] = (bytes([0x20, 0x00, 0xC9]), 0x8373)
     hooked = dict.fromkeys(HOOKS, 0)
     replay_old = b'Same_crew_&_course New_crew_&_course ' + bytes([255, 3, 0xD3, 0xCE, 0x14, 0x2E, 0xBE, 0x40, 0xBE, 0xA7, 0xBB])
     replay_short = (b'Same New ' + replay_old[-11:]).ljust(len(replay_old), b'\0')
@@ -316,11 +318,11 @@ NUIBRIDGE:              LDA #$20
                     0x20, 0xD4, 0x94, 0xA2, 0x15,
                     0x20, ram_sym['ROMCALL'] & 255, ram_sym['ROMCALL'] >> 8,
                     0x4C, 0x14, 0x88])
-                # Startup reaches this after the interpreter image has loaded.
+                # The bridge's start (HOOKS, $8258): NEARLY goes to $2F60 before its first interrupt.
                 init, _, _ = assemble(f"""*= $8373
                         LDX #$18
                         JSR ${ram_sym['ROMCALL']:04X}
-                        JMP $CE81
+                        JMP $C900
 """)
                 assert max(init) < 0x838F
                 for address, value in init.items():

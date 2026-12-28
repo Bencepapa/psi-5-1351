@@ -5,6 +5,7 @@ PSI5 := $(wildcard tests/vice/psi5_*.yaml)
 SENTINEL := $(if $(wildcard ../sentinel/js/programs.js),$(wildcard tests/vice/sentinel_*.yaml))
 
 build:
+	$(PY) ef/efbuild.py --newui
 	$(PY) ef/efbuild.py --bridge
 	$(PY) ef/efbuild.py --bridge --newui
 
